@@ -26,21 +26,27 @@ function RecipeList({ ingredient }) {
     }, [ingredient])
 
     if (loading) {
-        return <p>Ladowanie...</p>
+        return <p className="status-message">Ładowanie przepisów...</p>
     }
 
     if (error) {
-        return <p>Problem: {error}</p>
+        return <p className="status-message error-message">{error}</p>
     }
 
     return (
-        <>
-            <ul>
-                {recipes.map((recipe) => (
-                    <li key={recipe.idMeal}><Link to={`/recipes/${recipe.idMeal}`}>{recipe.strMeal}</Link></li>
-                ))}
-            </ul>
-        </>
+        <div className="recipe-grid">
+            {recipes.map((recipe) => (
+                <article className="recipe-card" key={recipe.idMeal}>
+                    <Link className="recipe-card-link" to={`/recipes/${recipe.idMeal}`}>
+                        <img src={recipe.strMealThumb} alt="" />
+                        <div className="recipe-card-content">
+                            <h3>{recipe.strMeal}</h3>
+                            <span className="text-link">Zobacz przepis →</span>
+                        </div>
+                    </Link>
+                </article>
+            ))}
+        </div>
     )
 }
 

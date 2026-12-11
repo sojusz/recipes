@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router"
+import RatingForm from "../components/RatingForm"
+import { useFavourite } from "../context/FavouritesContext"
 
 function RecipeDetails() {
   const { id } = useParams()
+
+  const { toggleFavourite, isFavourite } = useFavourite()
 
   const [loading, setLoading] = useState(true)
   const [recipe, setRecipe] = useState(null)
@@ -28,11 +32,11 @@ function RecipeDetails() {
   }, [id])
 
   if (loading) {
-    return <p>Ladowanie...</p>
+    return <p className="status-message">Ładowanie przepisu...</p>
   }
 
   if (error) {
-    return <p>Problem: {error}</p>
+    return <p className="status-message error-message">{error}</p>
   }
 
   const ingredientsWithMeasurements = []
@@ -47,22 +51,49 @@ function RecipeDetails() {
   }
 
   return (
-    <div>
-      <Link to={"/"}>Back</Link>
-      <h1>Szczegóły przepisu na</h1>
-      <h2>{recipe.strMeal}</h2>
-      <img src={recipe.strMealThumb} alt={recipe.strMeal} />
-      <p>Kategoria: {recipe.strCategory}</p>
-      Skladniki:
-      <ul>
-        {ingredientsWithMeasurements.map((ingredient) => (
-          <li key={ingredient.name}>
-            {ingredient.name}{ingredient.measurement ? `: ${ingredient.measurement}` : ""}
-          </li>
-        ))}
-      </ul>
-      <p>Instrukcja: {recipe.strInstructions}</p>
-    </div>
+    <article className="page recipe-detail">
+      <Link className="back-link" to="/">← Wróć do wyszukiwania</Link>
+
+      <header className="detail-header">
+        <div>
+          <p className="eyebrow">{recipe.strCategory}</p>
+          <h1>{recipe.strMeal}</h1>
+          <button
+            className={isFavourite({ id: recipe.idMeal }) ? "button button-secondary active" : "button button-secondary"}
+            type="button"
+            onClick={() => toggleFavourite({ id: recipe.idMeal, name: recipe.strMeal, image: recipe.strMealThumb })}
+          >
+            {isFavourite({ id: recipe.idMeal }) ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+          </button>
+        </div>
+        <img src={recipe.strMealThumb} alt={recipe.strMeal} />
+      </header>
+
+      <div className="detail-grid">
+        <section className="content-card">
+          <p className="section-label">Składniki</p>
+          <ul className="ingredient-detail-list">
+            {ingredientsWithMeasurements.map((ingredient) => (
+              <li key={ingredient.name}>
+                <span>{ingredient.name}</span>
+                {ingredient.measurement && <span>{ingredient.measurement}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="content-card instructions-card">
+          <p className="section-label">Przygotowanie</p>
+          <p className="instructions">{recipe.strInstructions}</p>
+        </section>
+      </div>
+
+      <section className="rating-section">
+        <p className="eyebrow">Twoja opinia</p>
+        <h2>Oceń ten przepis</h2>
+        <RatingForm />
+      </section>
+    </article>
   )
 }
 

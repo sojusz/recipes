@@ -4,18 +4,30 @@ function IngredientInput({ ingredients, onAdd }) {
   const [name, setName] = useState("")
 
   return (
-    <div>
-      <label htmlFor="ingredient">Ingredient:</label>
-      <input type="text" id="ingredient" name="ingredient" onChange={(e) => setName(e.target.value)} value={name} />
-      <button onClick={
-        () => {
-          if (!ingredients.includes(name.toLowerCase().trim()) && name.trim() !== "") {
-            onAdd([...ingredients, name.toLowerCase().trim()])
-            setName("")
-          }
+    <form
+      className="ingredient-form"
+      onSubmit={(event) => {
+        event.preventDefault()
+        const normalizedName = name.toLowerCase().trim()
+        if (!ingredients.includes(normalizedName) && normalizedName) {
+          onAdd([...ingredients, normalizedName])
+          setName("")
         }
-      }>Add Ingredient</button>
-    </div>
+      }}
+    >
+      <label htmlFor="ingredient">Dodaj składnik</label>
+      <div className="input-button-group">
+        <input
+          type="text"
+          id="ingredient"
+          name="ingredient"
+          placeholder="np. pomidor"
+          onChange={(event) => setName(event.target.value)}
+          value={name}
+        />
+        <button className="button button-primary" type="submit">Dodaj</button>
+      </div>
+    </form>
   )
 }
 

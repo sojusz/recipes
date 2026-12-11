@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router"
+import { Link, useParams } from "react-router"
 
 function RecipeDetails() {
   const { id } = useParams()
@@ -35,12 +35,32 @@ function RecipeDetails() {
     return <p>Problem: {error}</p>
   }
 
+  const ingredientsWithMeasurements = []
+
+  for (let i = 1; i <= 20; i++) {
+    if (recipe["strIngredient" + i]) {
+      ingredientsWithMeasurements.push({
+        "name": recipe["strIngredient" + i],
+        "measurement": recipe["strMeasure" + i]
+      })
+    }
+  }
+
   return (
     <div>
+      <Link to={"/"}>Back</Link>
       <h1>Szczegóły przepisu na</h1>
       <h2>{recipe.strMeal}</h2>
-      <img src={recipe.ststrMealThumbr} alt={recipe.ststrMealThumbr} />
+      <img src={recipe.strMealThumb} alt={recipe.strMeal} />
       <p>Kategoria: {recipe.strCategory}</p>
+      Skladniki:
+      <ul>
+        {ingredientsWithMeasurements.map((ingredient) => (
+          <li key={ingredient.name}>
+            {ingredient.name}{ingredient.measurement ? `: ${ingredient.measurement}` : ""}
+          </li>
+        ))}
+      </ul>
       <p>Instrukcja: {recipe.strInstructions}</p>
     </div>
   )

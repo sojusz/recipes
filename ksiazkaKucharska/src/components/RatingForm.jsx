@@ -10,11 +10,11 @@ function RatingForm() {
 
     function validate(name, rating, comment) {
         const errs = {}
-        if (!name.trim()) errs.name = "Imię jest wymagane"
-        else if (name.trim().length < 3) errs.name = "Imię musi mieć co najmniej 3 znaki"
-        if (!rating) errs.rating = "Ocena jest wymagana"
-        if (!comment.trim()) errs.comment = "Komentarz jest wymagany"
-        else if (comment.trim().length < 10) errs.comment = "Komentarz musi mieć co najmniej 10 znaków"
+        if (!name.trim()) errs.name = "Name is required"
+        else if (name.trim().length < 3) errs.name = "Name must be at least 3 characters"
+        if (!rating) errs.rating = "Rating is required"
+        if (!comment.trim()) errs.comment = "Comment is required"
+        else if (comment.trim().length < 10) errs.comment = "Comment must be at least 10 characters"
 
         return errs
     }
@@ -40,7 +40,7 @@ function RatingForm() {
             })
 
             if (!response.ok) {
-                throw new Error("Nie udało się wysłać oceny")
+                throw new Error("Could not submit rating")
             }
 
             setSuccess(true)
@@ -50,7 +50,7 @@ function RatingForm() {
         }
         catch {
             setErrors({
-                submit: "Nie udało się wysłać oceny",
+                submit: "Could not submit rating",
             })
         }
         finally {
@@ -60,15 +60,15 @@ function RatingForm() {
 
     return (
         <div className="rating-form-wrapper">
-            {success && <p className="success-message" role="status">Dziękujemy za ocenę!</p>}
+            {success && <p className="success-message" role="status">Thank you for your rating!</p>}
             <form className="rating-form" onSubmit={handleSubmit} noValidate>
-                <label htmlFor="name">Imię</label>
+                <label htmlFor="name">Name</label>
                 <input value={name} type="text" name="name" id="name" onChange={(e) => setName(e.target.value)} />
                 {errors.name && <p className="field-error">{errors.name}</p>}
 
-                <label htmlFor="rating">Ocena</label>
+                <label htmlFor="rating">Rating</label>
                 <select value={rating} name="rating" id="rating" onChange={(e) => setRating(Number(e.target.value))}>
-                        <option value={0}>Wybierz ocenę</option>
+                        <option value={0}>Choose a rating</option>
                         <option value={1}>1</option>
                         <option value={2}>2</option>
                         <option value={3}>3</option>
@@ -77,13 +77,13 @@ function RatingForm() {
                 </select>
                 {errors.rating && <p className="field-error">{errors.rating}</p>}
 
-                <label htmlFor="comment">Komentarz</label>
+                <label htmlFor="comment">Comment</label>
                 <textarea value={comment} name="comment" id="comment" rows="4" onChange={(e) => setComment(e.target.value)} />
                 {errors.comment && <p className="field-error">{errors.comment}</p>}
                 {errors.submit && <p className="field-error">{errors.submit}</p>}
 
                 <button className="button button-primary" disabled={submitting} type="submit">
-                    {submitting ? "Wysyłanie..." : "Wyślij ocenę"}
+                    {submitting ? "Submitting..." : "Submit rating"}
                 </button>
             </form>
         </div>

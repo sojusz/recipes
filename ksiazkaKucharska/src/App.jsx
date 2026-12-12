@@ -26,14 +26,14 @@ function App() {
     <FavouriteProvider>
       <BrowserRouter>
         <div className="app-shell">
-          <nav className="site-nav" aria-label="Główna nawigacja">
+          <nav className="site-nav" aria-label="Main navigation">
             <Link className="brand" to="/">
               <span className="brand-mark" aria-hidden="true">K</span>
-              <span>Książka kucharska</span>
+              <span>Cookbook</span>
             </Link>
             <div className="nav-links">
-              <Link to="/">Strona główna</Link>
-              <Link to="/favourites">Ulubione</Link>
+              <Link to="/">Home</Link>
+              <Link to="/favourites">Favourites</Link>
             </div>
           </nav>
           <main className="main-content">
@@ -43,7 +43,7 @@ function App() {
               <Route path="/recipes/:id" element={<RecipeDetails />} />
             </Routes>
           </main>
-          <footer className="site-footer">Gotuj prosto. Jedz dobrze.</footer>
+          <footer className="site-footer">Cook simply. Eat well.</footer>
         </div>
       </BrowserRouter>
     </FavouriteProvider>

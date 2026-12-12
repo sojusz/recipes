@@ -7,19 +7,19 @@ function Favourites() {
   return (
     <section className="page favourites-page">
       <header className="page-header">
-        <p className="eyebrow">Twoja kolekcja</p>
-        <h1>Ulubione przepisy</h1>
+        <p className="eyebrow">Your collection</p>
+        <h1>Favourite recipes</h1>
         <p className="page-intro">
-          Wszystkie Twoje najlepsze wybory w jednym miejscu.
+          All your favourite choices in one place.
         </p>
       </header>
 
       {favourites.length === 0 ? (
         <div className="empty-state">
           <span className="empty-state-icon" aria-hidden="true">♡</span>
-          <h2>Brak ulubionych przepisów</h2>
-          <p>Dodaj przepisy, które chcesz przygotować ponownie.</p>
-          <Link className="button button-primary" to="/">Znajdź przepis</Link>
+          <h2>No favourite recipes yet</h2>
+          <p>Add recipes you'd like to make again.</p>
+          <Link className="button button-primary" to="/">Find a recipe</Link>
         </div>
       ) : (
         <div className="recipe-grid">
@@ -29,7 +29,7 @@ function Favourites() {
                 {recipe.image && <img src={recipe.image} alt="" />}
                 <div className="recipe-card-content">
                   <h2>{recipe.name}</h2>
-                  <span className="text-link">Zobacz przepis →</span>
+                  <span className="text-link">View recipe →</span>
                 </div>
               </Link>
               <button
@@ -37,7 +37,7 @@ function Favourites() {
                 type="button"
                 onClick={() => toggleFavourite(recipe)}
               >
-                Usuń
+                Remove
               </button>
             </article>
           ))}

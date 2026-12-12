@@ -12,9 +12,9 @@ function RecipeList({ ingredient }) {
             setLoading(true)
             try {
                 const response = await fetch("https://www.themealdb.com/api/json/v1/1/filter.php?i=" + ingredient)
-                if (!response.ok) throw new Error("Problem z baza danych")
+                if (!response.ok) throw new Error("There was a problem with the recipe database")
                 const data = await response.json()
-                if (data.meals == null) throw new Error("Nie ma przepisow z tym skladnikiem")
+                if (data.meals == null) throw new Error("No recipes found with this ingredient")
                 setRecipes(data.meals)
             } catch (err) {
                 setError(err.message)
@@ -26,7 +26,7 @@ function RecipeList({ ingredient }) {
     }, [ingredient])
 
     if (loading) {
-        return <p className="status-message">Ładowanie przepisów...</p>
+        return <p className="status-message">Loading recipes...</p>
     }
 
     if (error) {
@@ -41,7 +41,7 @@ function RecipeList({ ingredient }) {
                         <img src={recipe.strMealThumb} alt="" />
                         <div className="recipe-card-content">
                             <h3>{recipe.strMeal}</h3>
-                            <span className="text-link">Zobacz przepis →</span>
+                            <span className="text-link">View recipe →</span>
                         </div>
                     </Link>
                 </article>

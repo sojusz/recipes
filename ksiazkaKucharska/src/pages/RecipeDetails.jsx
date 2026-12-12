@@ -18,9 +18,9 @@ function RecipeDetails() {
       setLoading(true)
       try {
         const response = await fetch("https://www.themealdb.com/api/json/v1/1/lookup.php?i=" + id)
-        if (!response.ok) throw new Error("Problem z baza danych")
+        if (!response.ok) throw new Error("There was a problem with the recipe database")
         const data = await response.json()
-        if (data.meals == null) throw new Error("Nie ma takiego przepisu w bazie danych")
+        if (data.meals == null) throw new Error("No such recipe was found in the database")
         setRecipe(data.meals[0])
       } catch (err) {
         setError(err.message)
@@ -32,7 +32,7 @@ function RecipeDetails() {
   }, [id])
 
   if (loading) {
-    return <p className="status-message">Ładowanie przepisu...</p>
+    return <p className="status-message">Loading recipe...</p>
   }
 
   if (error) {
@@ -52,7 +52,7 @@ function RecipeDetails() {
 
   return (
     <article className="page recipe-detail">
-      <Link className="back-link" to="/">← Wróć do wyszukiwania</Link>
+      <Link className="back-link" to="/">← Back to search</Link>
 
       <header className="detail-header">
         <div>
@@ -63,7 +63,7 @@ function RecipeDetails() {
             type="button"
             onClick={() => toggleFavourite({ id: recipe.idMeal, name: recipe.strMeal, image: recipe.strMealThumb })}
           >
-            {isFavourite({ id: recipe.idMeal }) ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+            {isFavourite({ id: recipe.idMeal }) ? "Remove from favourites" : "Add to favourites"}
           </button>
         </div>
         <img src={recipe.strMealThumb} alt={recipe.strMeal} />
@@ -71,7 +71,7 @@ function RecipeDetails() {
 
       <div className="detail-grid">
         <section className="content-card">
-          <p className="section-label">Składniki</p>
+          <p className="section-label">Ingredients</p>
           <ul className="ingredient-detail-list">
             {ingredientsWithMeasurements.map((ingredient) => (
               <li key={ingredient.name}>
@@ -83,14 +83,14 @@ function RecipeDetails() {
         </section>
 
         <section className="content-card instructions-card">
-          <p className="section-label">Przygotowanie</p>
+          <p className="section-label">Instructions</p>
           <p className="instructions">{recipe.strInstructions}</p>
         </section>
       </div>
 
       <section className="rating-section">
-        <p className="eyebrow">Twoja opinia</p>
-        <h2>Oceń ten przepis</h2>
+        <p className="eyebrow">Your review</p>
+        <h2>Rate this recipe</h2>
         <RatingForm />
       </section>
     </article>

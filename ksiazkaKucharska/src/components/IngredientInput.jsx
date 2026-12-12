@@ -15,17 +15,17 @@ function IngredientInput({ ingredients, onAdd }) {
         }
       }}
     >
-      <label htmlFor="ingredient">Dodaj składnik</label>
+      <label htmlFor="ingredient">Add an ingredient</label>
       <div className="input-button-group">
         <input
           type="text"
           id="ingredient"
           name="ingredient"
-          placeholder="np. pomidor"
+          placeholder="e.g. tomato"
           onChange={(event) => setName(event.target.value)}
           value={name}
         />
-        <button className="button button-primary" type="submit">Dodaj</button>
+        <button className="button button-primary" type="submit">Add</button>
       </div>
     </form>
   )

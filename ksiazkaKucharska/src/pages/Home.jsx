@@ -12,10 +12,10 @@ function Home({ ingredients, setIngredients, searchedIngredient, setSearchedIngr
   return (
     <section className="page home-page">
       <header className="hero-section">
-        <p className="eyebrow">Proste gotowanie zaczyna się tutaj</p>
-        <h1>Co masz dziś w kuchni?</h1>
+        <p className="eyebrow">Simple cooking starts here</p>
+        <h1>What's in your kitchen today?</h1>
         <p className="page-intro">
-          Dodaj składniki, a znajdziemy dla Ciebie inspirujące przepisy.
+          Add your ingredients and we'll find inspiring recipes for you.
         </p>
       </header>
 
@@ -24,7 +24,7 @@ function Home({ ingredients, setIngredients, searchedIngredient, setSearchedIngr
 
         {ingredients.length > 0 && (
           <div className="ingredient-section">
-            <p className="section-label">Twoje składniki</p>
+            <p className="section-label">Your ingredients</p>
             <ul className="ingredient-list">
               {ingredients.map((ingredient) => (
               <li className="ingredient-item" key={ingredient}>
@@ -38,7 +38,7 @@ function Home({ ingredients, setIngredients, searchedIngredient, setSearchedIngr
                 <button
                   className="remove-ingredient"
                   type="button"
-                  aria-label={`Usuń składnik ${ingredient}`}
+                  aria-label={`Remove ${ingredient}`}
                   onClick={() => removeIngredient(ingredient)}
                 >
                   ×
@@ -54,15 +54,15 @@ function Home({ ingredients, setIngredients, searchedIngredient, setSearchedIngr
         {searchedIngredient ? (
           <>
             <div className="results-heading">
-              <p className="eyebrow">Wyniki wyszukiwania</p>
-              <h2>Przepisy z: {searchedIngredient}</h2>
+              <p className="eyebrow">Search results</p>
+              <h2>Recipes with: {searchedIngredient}</h2>
             </div>
             <RecipeList ingredient={searchedIngredient} />
           </>
         ) : (
           <div className="empty-state compact">
-            <h2>Wybierz składnik</h2>
-            <p>Kliknij jeden ze swoich składników, aby zobaczyć przepisy.</p>
+            <h2>Choose an ingredient</h2>
+            <p>Select one of your ingredients to see recipes.</p>
           </div>
         )}
       </div>

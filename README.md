@@ -23,7 +23,14 @@ Konfiguracja: klucz API nie jest potrzebny.
 
 ## Zrzuty ekranu
 
-...
+<img width="911" height="437" alt="image" src="https://github.com/user-attachments/assets/4f2e1013-e900-4023-8d52-8a87635f666c" />
+
+
+<img width="908" height="439" alt="image" src="https://github.com/user-attachments/assets/88b24ac6-8d72-4067-95cb-14e4101fa237" />
+
+
+<img width="436" height="430" alt="image" src="https://github.com/user-attachments/assets/5fd9fd8e-3e83-4659-93b8-de9a55fba838" />
+
 
 ## Struktura folderów
 
@@ -90,7 +97,7 @@ const { toggleFavourite, isFavourite } = useFavourite()
 
 ## Co było najtrudniejsze
 
-...
+Najtrudniejszym wyzwaniem dla mnie był kontekst. Nauczyć się go i zaimplementować, żeby móc zrobić ulubione przepisy.
 
 ## Plany na przyszłość
 
